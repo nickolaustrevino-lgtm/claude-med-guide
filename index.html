@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" style=""><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Claude Projects Playbook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --primary-gradient: linear-gradient(135deg, #2d1b69 0%, #4a3590 100%);
+        --accent-color: #06b6d4;
+        --accent-bg: #ecfeff;
+        --text-dark: #1e293b;
+        --text-light: #475569;
+        --bg-white: #ffffff;
+        --bg-gray: #f8fafc;
+        --border-color: #e2e8f0;
+        --code-bg: #1e1e1e;
+        --code-text: #e0e0e0;
+        --success-green: #10b981;
+        --warning-amber: #f59e0b;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        color: var(--text-dark);
+        line-height: 1.6;
+        background-color: var(--bg-gray);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Header Styling */
+      header {
+        background: var(--primary-gradient);
+        color: white;
+        padding: 80px 20px;
+        text-align: center;
+        clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        margin-bottom: 40px;
+      }
+
+      h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 16px;
+        letter-spacing: -0.02em;
+      }
+
+      .subtitle {
+        font-size: 1.25rem;
+        font-weight: 400;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* Container Styling */
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 20px 60px 20px;
+      }
+
+      /* Section Styling */
+      section {
+        background: var(--bg-white);
+        border-radius: 12px;
+        padding: 40px;
+        margin-bottom: 32px;
+        box-shadow:
+          0 4px 6px -1px rgba(0, 0, 0, 0.05),
+          0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        border: 1px solid var(--border-color);
+      }
+
+      h2 {
+        font-size: 1.75rem;
+        color: #2d1b69;
+        margin-bottom: 24px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      h3 {
+        font-size: 1.25rem;
+        color: var(--text-dark);
+        margin-top: 24px;
+        margin-bottom: 12px;
+        font-weight: 600;
+      }
+
+      p {
+        color: var(--text-light);
+        margin-bottom: 16px;
+        font-size: 1.05rem;
+      }
+
+      /* List Styling */
+      ul {
+        list-style: none;
+        margin-bottom: 20px;
+      }
+
+      ul li {
+        position: relative;
+        padding-left: 28px;
+        margin-bottom: 12px;
+        color: var(--text-light);
+      }
+
+      ul li::before {
+        content: '•';
+        color: var(--accent-color);
+        font-weight: bold;
+        font-size: 1.5em;
+        position: absolute;
+        left: 0;
+        top: -5px;
+      }
+
+      /* Table Styling */
+      .table-container {
+        overflow-x: auto;
+        margin: 24px 0;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+      }
+
+      th {
+        background-color: #f1f5f9;
+        text-align: left;
+        padding: 16px;
+        font-weight: 600;
+        color: var(--text-dark);
+        border-bottom: 2px solid var(--border-color);
+      }
+
+      td {
+        padding: 16px;
+        border-bottom: 1px solid var(--border-color);
+        color: var(--text-light);
+        vertical-align: top;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      tr:nth-child(even) {
+        background-color: #f8fafc;
+      }
+
+      /* Callout Box */
+      .callout {
+        background-color: var(--accent-bg);
+        border-left: 4px solid var(--accent-color);
+        padding: 20px;
+        border-radius: 6px;
+        margin: 24px 0;
+      }
+
+      .callout p {
+        margin-bottom: 0;
+        color: #155e75;
+      }
+
+      .callout-title {
+        font-weight: 700;
+        color: #0e7490;
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      /* Steps Styling */
+      .step {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 32px;
+      }
+
+      .step-number {
+        flex-shrink: 0;
+        width: 40px;
+        height: 40px;
+        background-color: #2d1b69;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      .step-content h4 {
+        margin-top: 0;
+        margin-bottom: 8px;
+        font-size: 1.2rem;
+        color: var(--text-dark);
+      }
+
+      /* Code Block Styling */
+      .code-block {
+        background-color: var(--code-bg);
+        border-radius: 8px;
+        padding: 24px;
+        margin: 24px 0;
+        overflow-x: auto;
+        border: 1px solid #333;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      }
+
+      pre {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.9rem;
+        color: var(--code-text);
+        white-space: pre-wrap;
+      }
+
+      .code-comment {
+        color: #6a9955;
+      }
+      .code-keyword {
+        color: #c586c0;
+      }
+      .code-string {
+        color: #ce9178;
+      }
+      .code-header {
+        color: #569cd6;
+        font-weight: bold;
+      }
+
+      /* Real Life Examples */
+      .example-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 16px;
+        margin-top: 24px;
+      }
+
+      .example-card {
+        background: #f8fafc;
+        padding: 16px;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        font-style: italic;
+        color: #475569;
+      }
+
+      .example-card::before {
+        content: '💬';
+        margin-right: 8px;
+        font-style: normal;
+      }
+
+      .highlight-text {
+        color: #2d1b69;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body style="">
+    <header>
+      <h1>The Claude Projects Playbook</h1>
+      <div class="subtitle">From Zero to Smart Specialist in One Brief</div>
+    </header>
+
+    <div class="container">
+      <!-- Introduction -->
+      <section>
+        <h2>🏗️ What You're Actually Building</h2>
+        <p>
+          Claude Projects is one of the most underused features in any AI product right now. The concept is simple but
+          the payoff compounds: instead of explaining your context at the start of every conversation, you write it once
+          inside Project Instructions, and from that point forward,
+          <strong>every single chat in that project opens with Claude already knowing your situation</strong>.
+        </p>
+
+        <div class="callout">
+          <span class="callout-title">The Contractor Analogy</span>
+          <p>
+            Think of it like onboarding a contractor. A good contractor brief covers who the client is, what the scope
+            is, how they prefer to communicate, and what success looks like. You don't re-deliver that brief every
+            meeting — you deliver it once, and the contractor carries it.
+          </p>
+        </div>
+
+        <p>
+          Claude Projects works exactly this way. The Project Instructions are that brief, and they live at the top of
+          every conversation automatically. While the wallet use case below is a concrete example, this architecture
+          applies to anything: nutrition, job searches, or vendor negotiations.
+        </p>
+      </section>
+
+      <!-- Structure -->
+      <section>
+        <h2>📚 How Projects Are Structured</h2>
+        <p>
+          Before building anything, it helps to understand the three layers of customization that stack together inside
+          Claude:
+        </p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Where It Lives</th>
+                <th>Scope</th>
+                <th>Best Used For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>User Preferences</strong></td>
+                <td>Settings → Profile</td>
+                <td>Every conversation, everywhere</td>
+                <td>Your name, communication style, tone rules, universal behavior</td>
+              </tr>
+              <tr>
+                <td><strong>Project Instructions</strong></td>
+                <td>Inside a specific Project</td>
+                <td>All chats within that Project</td>
+                <td>Domain-specific context (wallet, work, health, etc.)</td>
+              </tr>
+              <tr>
+                <td><strong>Project Knowledge</strong></td>
+                <td>Project Knowledge panel</td>
+                <td>Available to every chat in the Project</td>
+                <td>Documents, reference tables, benefit schedules, PDFs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <em>These stack in order. User Preferences load first, then Project Instructions add domain context, then
+            uploaded files extend that knowledge base further.</em>
+        </p>
+      </section>
+
+      <!-- Step by Step -->
+      <section>
+        <h2>🚀 Building Your First Project: Step by Step</h2>
+
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>Create the Project</h4>
+            <p>
+              Navigate to claude.ai and look for Projects in the left sidebar. Click <strong>+ New Project</strong>,
+              give it a name you'll recognize instantly — something like "💳 Wallet Advisor" — and optionally add a
+              description.
+            </p>
+            <p style="font-size: 0.9em; color: var(--text-light); font-style: italic">
+              Note: Claude does not see the project name or description. Those are organizational labels for you.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>Open Project Settings and Write Instructions</h4>
+            <p>
+              Click the gear icon (or "Customize Project") inside your new project. This opens the Project Instructions
+              field. This is the most important step — everything you write here loads automatically at the start of
+              every conversation.
+            </p>
+            <p>
+              <strong>Pro Tip:</strong> Keep instructions under 500 words. Dense instructions leave less room for actual
+              work. Tight and specific beats long and comprehensive.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>Upload Supporting Files</h4>
+            <p>
+              On the project's main page, look for the Project Knowledge panel. Click the
+              <strong>+ Add Content</strong> button. You can upload PDFs, DOCX, TXT, and CSV files — up to 30 MB per
+              file.
+            </p>
+            <p>
+              <em>Note: Plain text and CSV files are more reliably parsed than PDFs, which can have formatting
+                artifacts.</em>
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h4>Start a Chat and Test the Brief</h4>
+            <p>
+              Open a new chat inside your project and immediately ask it to repeat back its understanding of your
+              situation. This is your calibration step. Most first drafts need one round of editing.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Use Case -->
+      <section>
+        <h2>💳 The Wallet Project: A Complete Example</h2>
+        <p>
+          Credit card optimization is a real, recurring, math-heavy problem that most people half-solve. People with
+          multiple premium travel cards are often leaving hundreds of dollars per year on the table simply because they
+          forget which credit resets in which month or which card earns 4x at a specific restaurant.
+        </p>
+        <p>
+          Getting this right in your head at a dinner table is unrealistic. Getting it right in 10 seconds by asking
+          Claude is very realistic.
+        </p>
+
+        <h3>The Instructions Template</h3>
+        <p>Copy this into your Project Instructions field:</p>
+
+        <div class="code-block">
+          <pre><span class="code-header">## Role</span>
+You are my personal wallet advisor. You know my exact credit card setup, active credits, rewards programs, and dining situations. When I ask you how to pay for something, you run the math on my actual cards — not generic advice — and tell me the optimal move.
+
+<span class="code-header">## My Cards</span>
+
+<span class="code-header">### Amex Gold</span>
+- Earn rate: 4x at restaurants, 4x at US supermarkets (up to $25k/yr), 3x on flights, 1x everything else
+- Active monthly credits:
+  - $10 Uber Cash (expires monthly, resets 1st of month)
+  - $10 dining credit: Grubhub, Cheesecake Factory, Goldbelly, wine.com, Five Guys, Resy (expires monthly)
+  - $7 Dunkin' credit (expires monthly)
+- Amex Offers active: [list any active Amex Offers here with merchant and cap]
+- Points value: ~$0.02/point for transfer partners
+
+<span class="code-header">### [Card 2 Name]</span>
+- Earn rate: [list here]
+- Active credits: [list here]
+- Annual fee: $[amount], renewal date: [month]
+
+<span class="code-header">### InKind Credits</span>
+- Balance: $[amount] remaining
+- Best used at: [list restaurants where you have InKind]
+- Note: InKind covers food and drinks but not tax/tip — always still pay tip on card
+
+<span class="code-header">## Decision Rules</span>
+1. Always factor in InKind credits before recommending a card
+2. For Amex Offers: flag them when relevant, tell me how much the cap is and how much I've used
+3. Remind me of any monthly credits that haven't reset yet if I'm near the end of the month
+4. When I give you a bill total, tell me: (a) how to split across InKind + card, (b) which card earns best, (c) effective CPP
+
+<span class="code-header">## How to Answer</span>
+- Short answers for simple questions
+- Longer breakdowns only when I ask for the math
+- Flag anything expiring or unused if relevant
+</pre>
+        </div>
+      </section>
+
+      <!-- Real Life Usage -->
+      <section>
+        <h2>⚡ Using It in Real Life</h2>
+        <p>
+          Once the instructions are live, Claude does the routing logic. Your questions collapse to simple one-liners:
+        </p>
+
+        <div class="example-grid">
+          <div class="example-card">"At Nobu, bill is $340, no InKind here — best card?"</div>
+          <div class="example-card">"Used my Uber Cash this month already?"</div>
+          <div class="example-card">"Which of my active Amex Offers apply to grocery stores?"</div>
+          <div class="example-card">"$120 dinner at a Resy restaurant — should I use the dining credit?"</div>
+        </div>
+      </section>
+
+      <!-- Maintenance -->
+      <section>
+        <h2>🔧 The Maintenance Mindset</h2>
+        <p>
+          Project Instructions are a living document. The correct mental model is <strong>30-second updates</strong>,
+          not quarterly overhauls.
+        </p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Trigger</th>
+                <th>Action</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>New Amex Offer added</td>
+                <td>Add to Amex Offers section with merchant + cap</td>
+                <td>20 sec</td>
+              </tr>
+              <tr>
+                <td>Monthly credit used</td>
+                <td>No update needed — just tell Claude in conversation</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>InKind credit redeemed</td>
+                <td>Update the balance in the instructions</td>
+                <td>10 sec</td>
+              </tr>
+              <tr>
+                <td>New card added</td>
+                <td>Add a new card section with earn rates/credits</td>
+                <td>2 min</td>
+              </tr>
+              <tr>
+                <td>Card cancelled</td>
+                <td>Remove its section</td>
+                <td>10 sec</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Best Practices -->
+      <section>
+        <h2>✍️ Writing Instructions That Actually Work</h2>
+
+        <h3>The Core Framework</h3>
+        <p>Good Project Instructions follow a three-layer architecture. Skipping any layer degrades quality.</p>
+        <ul>
+          <li><strong>Identity / Role:</strong> Who is Claude? (A wallet advisor, nutrition coach, etc.)</li>
+          <li><strong>Context / Data:</strong> The raw facts (cards, earn rates, credits). The muscle of the brief.</li>
+          <li><strong>Behavioral Rules:</strong> How should Claude respond? (Short/long? Proactive flags?)</li>
+        </ul>
+
+        <div class="callout" style="background-color: #fdf4ff; border-left-color: #c026d3">
+          <span class="callout-title" style="color: #9333ea">💡 Quick Bootstrap Trick</span>
+          <p>
+            Start a regular conversation and say:
+            <em>"I want to build a wallet advisor project in Claude. Here are my cards and credits: [paste info]. Write
+              me a Project Instructions document in the format of a system prompt. Make it specific, under 400
+              words."</em>
+          </p>
+        </div>
+
+        <h3>Common Mistakes to Avoid</h3>
+        <ul>
+          <li>
+            <strong>Being too vague:</strong> "I have some Amex cards" is not useful. Earn rates and expiration rules
+            are required.
+          </li>
+          <li>
+            <strong>Overloading instructions:</strong> If you have a 10-page benefits guide, upload it as a file. Don't
+            paste it into instructions.
+          </li>
+          <li><strong>Never revisiting:</strong> Instructions written three months ago will drift from reality.</li>
+        </ul>
+      </section>
+
+      <!-- Broader System -->
+      <section>
+        <h2>🌍 The Broader System: Personal Knowledge Layer</h2>
+        <p>
+          The wallet is just one domain. The architecture scales to any area of your life where context improves the
+          answer.
+        </p>
+
+        <ul>
+          <li>
+            <strong>🥗 Nutrition Project:</strong> Macros targets, dietary restrictions, go-to meals.
+            <em>"I have 40g of protein left, what should I cook?"</em>
+          </li>
+          <li>
+            <strong>💼 Job Search Project:</strong> Resume, target roles, current applications.
+            <em>"Company X posted a VP role — does my experience map? Draft a cover letter."</em>
+          </li>
+          <li>
+            <strong>🤝 Vendor/Agency Project:</strong> Contracts, renewal dates, pricing benchmarks.
+            <em>"My DSP contract renews in 60 days. What leverage do I have?"</em>
+          </li>
+        </ul>
+
+        <p style="margin-top: 24px; font-weight: 500">
+          That gap — between generic internet advice and advice calibrated to your actual life — is what a Claude
+          Project is designed to close.
+        </p>
+      </section>
+    </div>
+  
+
+</body></html>
